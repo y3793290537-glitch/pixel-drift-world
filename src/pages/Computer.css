@@ -1,0 +1,154 @@
+.computer-page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(40, 49, 60, 0.55), transparent 44%),
+    #090c10;
+}
+
+.computer-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 1000px;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.computer-back {
+  position: absolute;
+  z-index: 20;
+  top: 17px;
+  left: 12px;
+  width: 205px;
+  height: 76px;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  background: radial-gradient(
+    ellipse at 42% 42%,
+    rgba(2, 7, 22, 1) 0 62%,
+    rgba(2, 7, 22, 0.88) 72%,
+    transparent 100%
+  );
+  color: #f3f5ff;
+  font: 700 34px/1.2 "Courier New", Courier, monospace;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 rgba(12, 18, 42, 0.92);
+  transform-origin: left top;
+  transition: transform 100ms steps(2, end), filter 100ms linear;
+}
+
+.computer-back:hover,
+.computer-back:focus-visible {
+  filter: brightness(1.25);
+  transform: scale(1.05);
+  outline: none;
+}
+
+.computer-building {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 20px;
+  width: 1535px;
+  height: 1024px;
+  transform: scale(0.93811);
+  transform-origin: top left;
+}
+
+.computer-building-background {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gif-layer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.gif-zone {
+  position: absolute;
+  overflow: hidden;
+  background: #080b0e;
+}
+
+.gif-zone::before,
+.gif-zone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gif-zone::before {
+  z-index: 6;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.gif-zone::after {
+  z-index: 5;
+  background: rgba(20, 35, 70, 0.05);
+}
+
+.left-gif-zone {
+  left: 162px;
+  top: 575px;
+  width: 273px;
+  height: 247px;
+}
+
+.center-gif-zone {
+  left: 522px;
+  top: 245px;
+  width: 454px;
+  height: 577px;
+}
+
+.right-gif-zone {
+  left: 1067px;
+  top: 367px;
+  width: 276px;
+  height: 455px;
+}
+
+.worker-gif {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  user-select: none;
+  opacity: 1;
+  filter: brightness(0.9) saturate(0.88) contrast(1.03);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.22);
+  transform: scale(1.08);
+  transform-origin: center;
+}
+
+.center-gif-zone .worker-gif {
+  filter: brightness(0.98) saturate(0.96) contrast(1.04);
+}
+
+.computer-building-frame {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}

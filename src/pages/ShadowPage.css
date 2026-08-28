@@ -1,0 +1,345 @@
+.shadow-page {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.shadow-stage {
+  --flashlight-x: 50%;
+  --flashlight-y: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1448px;
+  height: 1086px;
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+.shadow-stage.is-game-ending {
+  cursor: default;
+}
+
+.shadow-scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.shadow-found-flash {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  animation: shadow-found-flash 300ms ease-out forwards;
+}
+
+.bedroom-jump-scene {
+  animation:
+    bedroom-jump-flash 300ms steps(2, end) forwards,
+    bedroom-jump-shake 180ms linear forwards;
+}
+
+.closet-jump-scene {
+  animation:
+    closet-jump-flash 300ms steps(2, end) forwards,
+    closet-jump-shake 180ms linear forwards;
+}
+
+.shadow-darkness {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.985);
+  pointer-events: none;
+}
+
+.shadow-stage.is-flashlight-active .shadow-darkness {
+  background: radial-gradient(
+    circle 145px at var(--flashlight-x) var(--flashlight-y),
+    rgba(4, 3, 2, 0.3) 0%,
+    rgba(3, 2, 1, 0.34) 28%,
+    rgba(2, 1, 1, 0.5) 56%,
+    rgba(1, 1, 1, 0.76) 78%,
+    rgba(0, 0, 0, 0.94) 92%,
+    rgba(0, 0, 0, 0.985) 100%
+  );
+}
+
+.shadow-debug-tv {
+  position: absolute;
+  z-index: 10;
+  border: 3px solid rgba(255, 32, 32, 0.95);
+  background: rgba(255, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.shadow-debug-bedroom {
+  position: absolute;
+  z-index: 10;
+  border: 2px solid rgba(0, 255, 255, 0.75);
+  background: rgba(0, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.shadow-debug-closet {
+  position: absolute;
+  z-index: 10;
+  border: 2px solid rgba(255, 0, 255, 0.75);
+  background: rgba(255, 0, 255, 0.15);
+  pointer-events: none;
+}
+
+@keyframes shadow-found-flash {
+  0% {
+    opacity: 0;
+  }
+
+  12%,
+  48% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bedroom-jump-flash {
+  0% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0.35;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bedroom-jump-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-3px, 2px);
+  }
+
+  40% {
+    transform: translate(3px, -2px);
+  }
+
+  60% {
+    transform: translate(-2px, -3px);
+  }
+
+  80% {
+    transform: translate(2px, 3px);
+  }
+}
+
+@keyframes closet-jump-flash {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  22% {
+    opacity: 0.25;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+
+  70%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes closet-jump-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-3px, 2px);
+  }
+
+  40% {
+    transform: translate(3px, -2px);
+  }
+
+  60% {
+    transform: translate(-2px, -3px);
+  }
+
+  80% {
+    transform: translate(2px, 3px);
+  }
+}
+
+.livingroom-monster-wrapper {
+  position: absolute;
+  z-index: 100;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.livingroom-monster-image {
+  position: absolute;
+  bottom: -38%;
+  left: 50%;
+  width: auto;
+  height: 145%;
+  display: block;
+  transform: translate(-50%, 0);
+  animation: livingroom-monster-arrival 520ms steps(1, end) forwards;
+}
+
+.scene-transition {
+  position: absolute;
+  z-index: 500;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.scene-transition.active {
+  opacity: 1;
+  transition-duration: 350ms;
+}
+
+.ending-blackout {
+  position: absolute;
+  z-index: 900;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+
+.ending-blackout.active {
+  opacity: 1;
+}
+
+.shadow-ending {
+  position: absolute;
+  z-index: 901;
+  top: 50%;
+  left: 50%;
+  padding: 18px 22px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "Courier New", monospace;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 8px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: ending-text-appear 500ms steps(2, end) forwards;
+}
+
+.shadow-ending:hover,
+.shadow-ending:focus-visible {
+  color: rgba(255, 255, 255, 1);
+}
+
+@keyframes ending-text-appear {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  28% {
+    opacity: 0.25;
+  }
+
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes livingroom-monster-arrival {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+
+  2% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  14% {
+    opacity: 0.72;
+    transform: translate(calc(-50% - 4px), 2px);
+  }
+
+  26% {
+    opacity: 1;
+    transform: translate(calc(-50% + 3px), -2px);
+  }
+
+  38% {
+    opacity: 0.84;
+    transform: translate(calc(-50% - 2px), -1px);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(calc(-50% + 4px), 2px);
+  }
+
+  64% {
+    opacity: 0.9;
+    transform: translate(calc(-50% - 2px), 1px);
+  }
+
+  76%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
